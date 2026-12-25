@@ -1,0 +1,26 @@
+---
+import type { Passo } from '../data/projetos';
+import Tela from './Tela.astro';
+
+interface Props {
+  passos: Passo[];
+}
+const { passos } = Astro.props;
+---
+
+<!-- No celular as telas aparecem em sequência; no computador, uma escolha por vez. -->
+<fieldset class="passos">
+  <legend class="oculto">Etapa mostrada</legend>
+  {
+    passos.map((p, i) => (
+      <div class="passo">
+        <input type="radio" name="passo" id={`passo-${i}`} checked={i === 0} />
+        <label for={`passo-${i}`}>
+          <strong>{p.titulo}</strong>
+          <span>{p.texto}</span>
+        </label>
+        <Tela src={p.imagem} alt={p.alt} sizes="(min-width: 1180px) 780px, (min-width: 900px) 64vw, 92vw" prioridade={i === 0} />
+      </div>
+    ))
+  }
+</fieldset>

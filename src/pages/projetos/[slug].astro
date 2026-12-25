@@ -1,0 +1,109 @@
+---
+import Base from '../../layouts/Base.astro';
+import Passos from '../../components/Passos.astro';
+import { projetos, type Projeto } from '../../data/projetos';
+
+export function getStaticPaths() {
+  return projetos.map((projeto, i) => ({
+    params: { slug: projeto.slug },
+    props: { projeto, proximo: projetos[(i + 1) % projetos.length] },
+  }));
+}
+interface Props {
+  projeto: Projeto;
+  proximo: Projeto;
+}
+const { projeto: p, proximo } = Astro.props;
+---
+
+<Base titulo={`${p.nome} | Erick Gustavo`} descricao={p.resumo}>
+  <article class="caso">
+    <header class="largura">
+      <h1>{p.nome}</h1>
+      <p class="chamada">{p.resumo}</p>
+      {
+        p.links.length > 0 && (
+          <p class="acoes">
+            {p.links.map((l, i) => (
+              <a class:list={['botao', i > 0 && 'vazado']} href={l.url}>
+                {l.texto}
+              </a>
+            ))}
+          </p>
+        )
+      }
+      <dl>
+        <div><dt>Para quem</dt><dd>{p.publico}</dd></div>
+        <div><dt>Minha parte</dt><dd>{p.papel}</dd></div>
+        {
+          p.parceria && (
+            <div>
+              <dt>Em parceria com</dt>
+              <dd>
+                <a href="https://github.com/tacyohenrique">{p.parceria}</a>
+              </dd>
+            </div>
+          )
+        }
+        <div><dt>Quando</dt><dd>{p.quando}</dd></div>
+      </dl>
+    </header>
+
+    <section class="largura">
+      <h2>Como funciona</h2>
+      <Passos passos={p.passos} />
+      <p class="aviso">Telas de um ambiente de teste, com pessoas e dados fictícios.</p>
+    </section>
+
+    <section class="largura colunas">
+      <div>
+        <h2>O desafio</h2>
+        <p>{p.desafio}</p>
+      </div>
+      <div>
+        <h2>O que eu fiz</h2>
+        <ul>{p.feito.map((f) => <li>{f}</li>)}</ul>
+        <p class="tecnologias">{p.tecnologias.join(', ')}</p>
+      </div>
+    </section>
+
+    <section class="largura resultado">
+      <h2>{p.resultado.titulo}</h2>
+      <p>{p.resultado.texto}</p>
+      {
+        p.resultado.tabela && (
+          <>
+            <table>
+              <thead>
+                <tr>
+                  {p.resultado.tabela.colunas.map((c) => (
+                    <th scope="col">{c}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {p.resultado.tabela.linhas.map(({ alunos, medidas }) => (
+                  <tr>
+                    <th scope="row">{alunos}</th>
+                    {medidas.map(([antes, depois]) => (
+                      <td>
+                        {antes} <span>para</span> <strong>{depois}</strong>
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p class="aviso">
+              {p.resultado.tabela.nota} <a href={p.resultado.tabela.fonte.url}>{p.resultado.tabela.fonte.texto}</a>.
+            </p>
+          </>
+        )
+      }
+    </section>
+
+    <nav class="largura proximo" aria-label="Outro projeto">
+      <a href={`/projetos/${proximo.slug}`}><span>Próximo projeto</span> {proximo.nome}</a>
+    </nav>
+  </article>
+</Base>
