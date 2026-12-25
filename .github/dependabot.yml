@@ -6,6 +6,13 @@ updates:
       interval: monthly
       timezone: America/Fortaleza
     open-pull-requests-limit: 3
+    ignore:
+      # Acompanha o Node do .nvmrc.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+      # O astro check ainda pede o TypeScript 6.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     groups:
       dependencias:
         patterns: ['*']
