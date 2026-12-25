@@ -1,0 +1,59 @@
+---
+import { marcos } from '../data/trajetoria';
+
+const x = [12, 36, 60];
+// "ramo:1" é um traço reto na pista 1. "ramo:0>1" é uma curva que sai da pista 0 e chega na 1.
+const desenha = (traco: string, altura: number) => {
+  const [ramo, rota] = traco.split(':');
+  const [de, para] = rota.split('>').map(Number);
+  const d =
+    para === undefined
+      ? `M${x[de]} 0V${altura}`
+      : `M${x[de]} ${altura}C${x[de]} ${altura * 0.45} ${x[para]} ${altura * 0.55} ${x[para]} 0`;
+  return { ramo, d };
+};
+const filtros = [
+  ['tudo', 'Tudo'],
+  ['formacao', 'Formação'],
+  ['projetos', 'Projetos'],
+  ['bolsas', 'Bolsas'],
+];
+---
+
+<div class="trajetoria">
+  <fieldset class="filtros">
+    <legend>Destacar no gráfico</legend>
+    {
+      filtros.map(([valor, texto], i) => (
+        <div>
+          <input type="radio" name="ramo" id={`ramo-${valor}`} value={valor} checked={i === 0} />
+          <label for={`ramo-${valor}`} data-ramo={valor}>
+            {texto}
+          </label>
+        </div>
+      ))
+    }
+  </fieldset>
+  <ol>
+    {
+      marcos.map((m) => (
+        <li data-ramo={m.ramo}>
+          <div class="ramos" aria-hidden="true">
+            <svg class="acima" viewBox="0 0 72 30" preserveAspectRatio="none">
+              {m.acima.map((t) => desenha(t, 30)).map(({ ramo, d }) => <path d={d} data-ramo={ramo} />)}
+            </svg>
+            <svg class="abaixo" viewBox="0 0 72 100" preserveAspectRatio="none">
+              {m.abaixo.map((t) => desenha(t, 100)).map(({ ramo, d }) => <path d={d} data-ramo={ramo} />)}
+            </svg>
+            <span class:list={['ponto', `pista-${m.pista}`, m.cheio && 'cheio']} />
+          </div>
+          <p class="quando">{m.quando}</p>
+          <div class="marco">
+            <h3>{m.link ? <a href={m.link}>{m.titulo}</a> : m.titulo}</h3>
+            <p>{m.texto}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</div>
