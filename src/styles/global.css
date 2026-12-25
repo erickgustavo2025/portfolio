@@ -1,0 +1,989 @@
+:root {
+  --verde: #10201c;
+  --superficie: #18302a;
+  --linha: #34504a;
+  --claro: #f3f5ea;
+  --suave: #b9c7bf;
+  --limao: #d9e07c;
+  --agua: #5fa58c;
+  --margem: clamp(1.25rem, 5vw, 4rem);
+  --vao: clamp(4.5rem, 11vw, 8.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--verde);
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  color: var(--claro);
+  font: 400 1.0625rem/1.65 'Manrope Variable', system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 4.6vw, 3rem);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--limao);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  color: var(--limao);
+}
+
+:focus-visible {
+  outline: 3px solid var(--limao);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+.largura {
+  width: 100%;
+  max-width: calc(1160px + 2 * var(--margem));
+  margin-inline: auto;
+  padding-inline: var(--margem);
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pular {
+  position: absolute;
+  top: -5rem;
+  left: var(--margem);
+  z-index: 2;
+  padding: 0.6rem 1rem;
+  background: var(--limao);
+  color: var(--verde);
+  font-weight: 700;
+}
+
+.pular:focus {
+  top: 0.75rem;
+  color: var(--verde);
+}
+
+/* Topo */
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.25rem;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.marca svg {
+  fill: var(--verde);
+  stroke-width: 3;
+}
+
+.marca path {
+  fill: none;
+}
+
+.topo nav {
+  display: flex;
+  gap: clamp(0.9rem, 3vw, 2rem);
+}
+
+.topo nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.topo nav a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .marca span {
+    display: none;
+  }
+}
+
+/* Abertura */
+
+.abertura {
+  overflow-x: clip;
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.abertura h1 {
+  font-size: clamp(2.6rem, 14vw, 8.25rem);
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  margin-left: -0.05em;
+}
+
+.cargo {
+  margin-top: 0.6em;
+  color: var(--limao);
+  font-size: clamp(1.4rem, 4vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.chamada {
+  max-width: 38rem;
+  margin-top: 1.5rem;
+  color: var(--suave);
+  font-size: clamp(1.1rem, 2vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.6rem 1.35rem;
+  border: 2px solid var(--limao);
+  border-radius: 6px;
+  background: var(--limao);
+  color: var(--verde);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.botao:hover {
+  background: var(--claro);
+  border-color: var(--claro);
+  color: var(--verde);
+}
+
+.vazado {
+  background: none;
+  border-color: var(--linha);
+  color: var(--claro);
+}
+
+.grafo {
+  display: block;
+  width: 100%;
+  min-width: 440px;
+  height: auto;
+  margin-top: clamp(1rem, 4vw, 2rem);
+  overflow: visible;
+}
+
+.tracos {
+  stroke-width: 10;
+}
+
+.pontos {
+  fill: var(--verde);
+  stroke-width: 10;
+}
+
+.pontos .cheio {
+  fill: var(--limao);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tracos path {
+    stroke-dasharray: 1;
+    animation: tracar 0.7s cubic-bezier(0.4, 0, 0.3, 1) backwards;
+  }
+
+  .tracos .t1 {
+    animation-duration: 2.6s;
+  }
+
+  .tracos .t2 {
+    animation-delay: 0.25s;
+  }
+
+  .tracos .t3 {
+    animation-delay: 0.9s;
+    animation-duration: 0.45s;
+  }
+
+  .tracos .t4 {
+    animation-delay: 0.9s;
+    animation-duration: 1.8s;
+  }
+
+  .pontos circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: surgir 0.35s cubic-bezier(0.2, 1.4, 0.5, 1) 0.1s backwards;
+  }
+
+  .pontos circle:nth-child(2) {
+    animation-delay: 0.45s;
+  }
+
+  .pontos circle:nth-child(3) {
+    animation-delay: 0.6s;
+  }
+
+  .pontos circle:nth-child(4) {
+    animation-delay: 0.85s;
+  }
+
+  .pontos circle:nth-child(5) {
+    animation-delay: 1.15s;
+  }
+
+  .pontos circle:nth-child(6) {
+    animation-delay: 1.3s;
+  }
+}
+
+@keyframes tracar {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes surgir {
+  from {
+    transform: scale(0);
+  }
+}
+
+/* Projetos */
+
+#projetos,
+#trajetoria {
+  padding-top: var(--vao);
+}
+
+.tela img {
+  border-radius: 8px;
+  outline: 1px solid rgb(243 245 234 / 0.14);
+  outline-offset: -1px;
+  background: var(--superficie);
+}
+
+.tecnologias {
+  color: var(--suave);
+  font-size: 0.95rem;
+}
+
+.projetos article {
+  position: relative;
+}
+
+.projetos article h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.projetos article h3 + p {
+  margin: 0.6rem 0 0.75rem;
+}
+
+.projetos article h3 a {
+  text-decoration: none;
+}
+
+/* O cartão inteiro leva ao projeto, com um link só para o leitor de tela. */
+.projetos article h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.projetos article h3 a:focus-visible {
+  outline: none;
+}
+
+.projetos article:has(a:focus-visible) {
+  outline: 3px solid var(--limao);
+  outline-offset: 10px;
+  border-radius: 6px;
+}
+
+.seguir {
+  display: inline-block;
+  margin-top: 1rem;
+  font-weight: 700;
+  text-decoration: underline 2px var(--limao);
+  text-underline-offset: 0.3em;
+}
+
+.projetos article:hover .seguir {
+  color: var(--limao);
+}
+
+.destaque {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.dupla {
+  display: grid;
+  gap: 3rem 2.5rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.dupla .tela {
+  display: block;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 700px) {
+  .dupla {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  .destaque {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .projetos .destaque h3 {
+    font-size: 2.6rem;
+  }
+}
+
+.tambem {
+  margin-top: clamp(3.5rem, 7vw, 5rem);
+  font-size: 1.5rem;
+}
+
+.lista {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--linha);
+}
+
+.lista li {
+  display: grid;
+  gap: 0.35rem 2rem;
+  padding-block: 1.35rem;
+  border-bottom: 1px solid var(--linha);
+}
+
+.lista h4 {
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 900px) {
+  .lista li {
+    grid-template-columns: 14rem minmax(0, 1fr) 17rem;
+  }
+}
+
+.parceria {
+  margin-top: 1.5rem;
+  color: var(--suave);
+}
+
+/* Trajetória */
+
+.intro {
+  margin-top: 0.9rem;
+  color: var(--suave);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+
+.filtros legend {
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+}
+
+.filtros input,
+.passo input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.filtros label {
+  --cor: var(--suave);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding-inline: 1rem;
+  border: 2px solid var(--linha);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.filtros label:not([data-ramo='tudo'])::before {
+  content: '';
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 3px solid var(--cor);
+  border-radius: 50%;
+}
+
+[data-ramo='formacao'] {
+  --cor: var(--claro);
+}
+
+[data-ramo='projetos'] {
+  --cor: var(--limao);
+}
+
+[data-ramo='bolsas'] {
+  --cor: var(--agua);
+}
+
+.filtros label[data-ramo='formacao'] {
+  --cor: var(--claro);
+}
+
+.filtros label[data-ramo='projetos'] {
+  --cor: var(--limao);
+}
+
+.filtros label[data-ramo='bolsas'] {
+  --cor: var(--agua);
+}
+
+.filtros label:hover {
+  border-color: var(--suave);
+}
+
+.filtros input:checked + label {
+  border-color: var(--claro);
+  background: var(--superficie);
+  font-weight: 700;
+}
+
+input:focus-visible + label {
+  outline: 3px solid var(--limao);
+  outline-offset: 3px;
+}
+
+.trajetoria ol {
+  margin-top: 2rem;
+}
+
+.trajetoria li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  column-gap: 1rem;
+}
+
+.ramos {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  grid-row: 1 / span 2;
+}
+
+.ramos svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke-width: 4;
+  overflow: visible;
+}
+
+.ramos path {
+  stroke: var(--cor);
+  vector-effect: non-scaling-stroke;
+  transition: stroke 0.25s;
+}
+
+.acima {
+  height: 30px;
+}
+
+.abaixo {
+  flex: 1 1 0;
+  min-height: 0;
+  /* Encosta no próximo trecho, sem risco entre as linhas. */
+  margin-bottom: -1px;
+}
+
+.ponto {
+  position: absolute;
+  top: 30px;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 4px solid var(--cor);
+  border-radius: 50%;
+  background: var(--verde);
+  transition: border-color 0.25s;
+}
+
+.ponto.cheio {
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  background: var(--limao);
+  border-color: var(--limao);
+}
+
+.pista-0 {
+  left: calc(100% * 12 / 72);
+}
+
+.pista-1 {
+  left: calc(100% * 36 / 72);
+}
+
+.pista-2 {
+  left: calc(100% * 60 / 72);
+}
+
+.quando {
+  padding-top: 1.1rem;
+  color: var(--suave);
+  font-size: 0.95rem;
+}
+
+.marco {
+  padding-bottom: 1.6rem;
+  transition: color 0.25s;
+}
+
+.marco h3 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.marco p {
+  margin-top: 0.2rem;
+  color: var(--suave);
+}
+
+@media (min-width: 700px) {
+  .trajetoria li {
+    grid-template-columns: 72px 12.5rem minmax(0, 1fr);
+    column-gap: 1.75rem;
+  }
+
+  .ramos {
+    grid-row: 1;
+  }
+
+  .quando {
+    padding-top: 1.1rem;
+    line-height: 1.5rem;
+  }
+
+  .marco {
+    padding: 0.95rem 0 1.9rem;
+  }
+}
+
+/* O ramo escolhido fica com a cor; os outros recuam, mas continuam legíveis. */
+.trajetoria:has(#ramo-formacao:checked) li:not([data-ramo='formacao']) .marco,
+.trajetoria:has(#ramo-projetos:checked) li:not([data-ramo='projetos']) .marco,
+.trajetoria:has(#ramo-bolsas:checked) li:not([data-ramo='bolsas']) .marco {
+  color: #8fa198;
+}
+
+.trajetoria:has(#ramo-formacao:checked) li:not([data-ramo='formacao']) :is(p, a),
+.trajetoria:has(#ramo-projetos:checked) li:not([data-ramo='projetos']) :is(p, a),
+.trajetoria:has(#ramo-bolsas:checked) li:not([data-ramo='bolsas']) :is(p, a) {
+  color: #8fa198;
+  text-decoration-color: var(--linha);
+}
+
+.trajetoria:has(#ramo-formacao:checked) ol path:not([data-ramo='formacao']),
+.trajetoria:has(#ramo-projetos:checked) ol path:not([data-ramo='projetos']),
+.trajetoria:has(#ramo-bolsas:checked) ol path:not([data-ramo='bolsas']) {
+  stroke: var(--linha);
+}
+
+.trajetoria:has(#ramo-formacao:checked) li:not([data-ramo='formacao']) .ponto,
+.trajetoria:has(#ramo-projetos:checked) li:not([data-ramo='projetos']) .ponto,
+.trajetoria:has(#ramo-bolsas:checked) li:not([data-ramo='bolsas']) .ponto {
+  border-color: var(--linha);
+}
+
+.trajetoria:has(#ramo-projetos:checked) .ponto.cheio,
+.trajetoria:has(#ramo-bolsas:checked) .ponto.cheio {
+  background: var(--linha);
+}
+
+/* O gráfico se desenha com a rolagem. Sem suporte, ou com movimento reduzido, ele já aparece pronto. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ramos svg {
+      animation: descer linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    .ponto {
+      animation: surgir linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 14%;
+    }
+  }
+}
+
+@keyframes descer {
+  from {
+    clip-path: inset(0 -10px 100%);
+  }
+
+  to {
+    clip-path: inset(0 -10px 0);
+  }
+}
+
+/* Página de projeto */
+
+.caso header {
+  padding-top: clamp(2rem, 6vw, 4.5rem);
+}
+
+.caso h1,
+.perdido h1 {
+  font-size: clamp(2.6rem, 8vw, 5.25rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.caso dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1.25rem 2.5rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linha);
+}
+
+.caso dt {
+  color: var(--suave);
+  font-size: 0.95rem;
+}
+
+.caso dd {
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.caso section {
+  padding-top: clamp(4rem, 9vw, 6.5rem);
+}
+
+.passos {
+  display: grid;
+  gap: 2.75rem;
+  margin-top: 2rem;
+}
+
+.passo {
+  display: grid;
+  gap: 1rem;
+}
+
+.passo label strong {
+  display: block;
+  font-size: 1.15rem;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+.passo label span {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--suave);
+}
+
+@media (max-width: 899px) {
+  .passo input {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .passos {
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    grid-template-rows: repeat(5, auto) 1fr;
+    gap: 0 2.5rem;
+  }
+
+  .passo {
+    display: contents;
+  }
+
+  .passo label {
+    grid-column: 1;
+    padding: 0.85rem 0 0.85rem 1.25rem;
+    border-left: 4px solid var(--linha);
+    cursor: pointer;
+  }
+
+  .passo label:hover strong {
+    color: var(--limao);
+  }
+
+  .passo label span {
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+
+  .passo input:checked + label {
+    border-color: var(--limao);
+  }
+
+  .passo .tela {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .passo input:checked ~ .tela {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+.aviso {
+  max-width: 46rem;
+  margin-top: 1.25rem;
+  color: var(--suave);
+  font-size: 0.95rem;
+}
+
+.colunas {
+  display: grid;
+  gap: 3rem 4rem;
+}
+
+.colunas h2,
+.resultado h2 {
+  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+}
+
+.colunas h2 + *,
+.resultado h2 + p {
+  margin-top: 1rem;
+}
+
+.colunas li + li {
+  margin-top: 0.7rem;
+}
+
+.colunas .tecnologias {
+  margin-top: 1.25rem;
+}
+
+.resultado > p {
+  max-width: 44rem;
+}
+
+@media (min-width: 900px) {
+  .colunas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+table {
+  width: 100%;
+  max-width: 48rem;
+  margin-top: 1.75rem;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.85rem 1rem 0.85rem 0;
+  border-bottom: 1px solid var(--linha);
+  line-height: 1.4;
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  color: var(--suave);
+  font-size: 0.95rem;
+  font-weight: 500;
+  vertical-align: bottom;
+}
+
+tbody :is(th, td) {
+  font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+}
+
+td span {
+  color: var(--suave);
+  font-size: 0.8em;
+}
+
+td strong {
+  color: var(--limao);
+  white-space: nowrap;
+}
+
+.proximo {
+  padding-top: clamp(4rem, 9vw, 6.5rem);
+}
+
+.proximo a {
+  display: block;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linha);
+  font-size: clamp(1.9rem, 5vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.proximo span {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--suave);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.perdido {
+  padding-block: 18vh;
+}
+
+/* Contato */
+
+.contato {
+  margin-top: var(--vao);
+  padding-block: clamp(3.5rem, 9vw, 6.5rem);
+  background: var(--limao);
+  color: var(--verde);
+}
+
+.contato h2 {
+  font-size: clamp(2.4rem, 8vw, 5rem);
+  letter-spacing: -0.04em;
+}
+
+.contato p {
+  max-width: 34rem;
+  margin-top: 1rem;
+  font-size: 1.15rem;
+}
+
+.contato ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.25rem;
+  margin-top: 1.75rem;
+}
+
+.contato a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration-color: currentColor;
+}
+
+.contato a:hover {
+  color: var(--verde);
+  text-decoration-thickness: 4px;
+}
+
+.contato :focus-visible {
+  outline-color: var(--verde);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .topo nav,
+  .grafo,
+  .filtros {
+    display: none;
+  }
+}
