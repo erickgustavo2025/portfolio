@@ -1,0 +1,25 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  sizes: string;
+  prioridade?: boolean;
+}
+const { src, alt, sizes, prioridade = false } = Astro.props;
+const widths = [400, 640, 900, 1200, 1440].filter((w) => w < src.width).concat(src.width);
+---
+
+<Picture
+  src={src}
+  alt={alt}
+  formats={['avif', 'webp']}
+  fallbackFormat="jpg"
+  widths={widths}
+  sizes={sizes}
+  loading={prioridade ? 'eager' : 'lazy'}
+  fetchpriority={prioridade ? 'high' : 'auto'}
+  pictureAttributes={{ class: 'tela' }}
+/>
