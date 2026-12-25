@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import Grafo from '../components/Grafo.astro';
+import Tela from '../components/Tela.astro';
+import Trajetoria from '../components/Trajetoria.astro';
+import { outros, projetos } from '../data/projetos';
+
+const [principal, ...demais] = projetos;
+---
+
+<Base
+  inicio
+  titulo="Erick Gustavo | DevOps, Full Stack e IoT"
+  descricao="Portfólio de Erick Gustavo: sistemas web para escolas e empresas, do código à publicação, com Docker, testes automáticos e IoT."
+>
+  <section class="abertura">
+    <div class="largura">
+      <h1>Erick Gustavo</h1>
+      <p class="cargo">DevOps, Full Stack e IoT</p>
+      <p class="chamada">
+        Comecei resolvendo problemas da minha escola. Hoje desenvolvo sistemas web e cuido do caminho até eles irem ao
+        ar: Docker, testes automáticos e publicação.
+      </p>
+      <p class="acoes">
+        <a class="botao" href="#projetos">Ver projetos</a>
+        <a class="botao vazado" href="/curriculo-erick-gustavo.pdf">Currículo em PDF</a>
+      </p>
+    </div>
+    <div class="largura"><Grafo /></div>
+  </section>
+
+  <section class="projetos largura" id="projetos">
+    <h2>Projetos</h2>
+    <article class="destaque">
+      <Tela
+        src={principal.capa}
+        alt={principal.capaAlt}
+        sizes="(min-width: 1180px) 700px, (min-width: 900px) 58vw, 92vw"
+      />
+      <div>
+        <h3><a href={`/projetos/${principal.slug}`}>{principal.nome}</a></h3>
+        <p>{principal.resumo}</p>
+        <p class="tecnologias">{principal.tecnologias.join(', ')}</p>
+        <p class="seguir" aria-hidden="true">Ver como funciona</p>
+      </div>
+    </article>
+    <div class="dupla">
+      {
+        demais.map((p) => (
+          <article>
+            <Tela src={p.capa} alt={p.capaAlt} sizes="(min-width: 1180px) 560px, (min-width: 700px) 46vw, 92vw" />
+            <h3>
+              <a href={`/projetos/${p.slug}`}>{p.nome}</a>
+            </h3>
+            <p>{p.resumo}</p>
+            <p class="tecnologias">{p.tecnologias.join(', ')}</p>
+            <p class="seguir" aria-hidden="true">
+              Ver como funciona
+            </p>
+          </article>
+        ))
+      }
+    </div>
+    <h3 class="tambem">Outros projetos</h3>
+    <ul class="lista">
+      {
+        outros.map((p) => (
+          <li>
+            <h4>{p.nome}</h4>
+            <p>{p.texto}</p>
+            <p class="tecnologias">
+              {p.tecnologias}
+              <br />
+              {p.quando}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="parceria">
+      Esses três, a ETE Conectada e o Intergil foram feitos com{' '}
+      <a href="https://github.com/tacyohenrique">Tacyo Henrique</a>.
+    </p>
+  </section>
+
+  <section class="largura" id="trajetoria">
+    <h2>Trajetória</h2>
+    <p class="intro">Lida como um histórico do Git: o mais recente em cima, e cada cor é um ramo.</p>
+    <Trajetoria />
+  </section>
+</Base>
